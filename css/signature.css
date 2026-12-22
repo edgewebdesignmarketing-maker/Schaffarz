@@ -1,0 +1,62 @@
+/* Hallmark · shape: one pinned bench, four casts · genre: editorial · theme: custom · job: book · idea: "One practice from the first brace to the crown" · vibe: "calm, exact, warm, Viennese"
+ * paper: oklch(98% 0.004 92) · accent: oklch(53% 0.077 189) · display: Lora · body: DM Sans · hero: none on this test page · nav: none on the test page · footer: none on the test page · imagery: dental casts · signature: four casts changing on one bench
+ * axes: light/roman-serif/cool · posture: restrained · contrast: pass · fold: pass · v2.0.0 */
+/* Hallmark · pre-emit critique: P5 H4 E4 S5 R4 V4 · weakest: R, a progress line and stage list were planned; both cut so the cast stands alone */
+/* Hallmark · dismissed 74 · #1E293B is the text colour the client fixed in the brief, not a framework default */
+/* Hallmark · waive 26b · no control on this page · the cast section has no button or link, so there is nothing to press */
+@import url("./tokens.css");
+@import url("./base.css");
+
+/* base: the complete section, no motion needed */
+.casts { background: var(--color-ink); color: var(--color-paper); }
+.casts ::selection { background: var(--color-accent-light); color: var(--color-ink); }
+.casts .container { padding-block: var(--section-gap); }
+.casts__head { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); column-gap: var(--gap-columns); align-items: end; }
+.casts h2 { font-size: var(--text-section); font-weight: 600; line-height: 1.1; letter-spacing: var(--tracking-display); }
+.casts__intro { max-width: 48ch; }
+.casts__bench { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-2xl) var(--gap-columns); margin: var(--space-3xl) 0 0; padding: 0; list-style: none; }
+.casts__bench img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; border-radius: var(--radius-photo); }
+.casts__name { margin-top: var(--space-md); font-size: var(--text-lead); font-weight: 600; }
+.casts__text { max-width: 48ch; }
+
+/* one scroll animation: the casts change on the same spot */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) and (min-height: 36rem) {
+    .casts { height: 280svh; view-timeline: --casts block; }
+    .casts .container { position: sticky; top: 0; display: grid; grid-template-rows: auto minmax(0, 1fr); height: 100svh; padding-block: var(--space-2xl) var(--space-xl); }
+    .casts__bench { position: relative; display: block; margin-top: var(--space-lg); }
+    .casts__bench li { position: absolute; inset: 0; display: grid; grid-template-rows: minmax(0, 1fr) 6rem; justify-items: center; text-align: center; }
+    .casts__bench img { height: 100%; width: auto; max-width: 100%; min-height: 0; }
+    .casts__bench img, .casts__cap { animation: linear both; animation-timeline: --casts; animation-range: contain 0% contain 100%; }
+    .casts__bench li:nth-child(1) .casts__cap { animation-name: cap-1; }
+    .casts__bench li:nth-child(2) img { animation-name: on-2; }
+    .casts__bench li:nth-child(2) .casts__cap { animation-name: cap-2; }
+    .casts__bench li:nth-child(3) img { animation-name: on-3; }
+    .casts__bench li:nth-child(3) .casts__cap { animation-name: cap-3; }
+    .casts__bench li:nth-child(4) img { animation-name: on-4; }
+    .casts__bench li:nth-child(4) .casts__cap { animation-name: cap-4; }
+  }
+  @media (prefers-reduced-motion: no-preference) and (min-height: 36rem) and (max-width: 48rem) {
+    .casts { height: 220svh; }
+    .casts .container { padding-block: var(--space-xl) var(--space-md); }
+    .casts__bench li { grid-template-rows: auto auto; align-content: center; }
+    .casts__bench img { width: 100%; height: auto; }
+  }
+}
+/* each cast fades in over the one before, so the bench is never empty */
+@keyframes on-2 { 0%, 20% { opacity: 0; } 30%, 100% { opacity: 1; } }
+@keyframes on-3 { 0%, 45% { opacity: 0; } 55%, 100% { opacity: 1; } }
+@keyframes on-4 { 0%, 70% { opacity: 0; } 80%, 100% { opacity: 1; } }
+@keyframes cap-1 { 0%, 20% { opacity: 1; } 25%, 100% { opacity: 0; } }
+@keyframes cap-2 { 0%, 25% { opacity: 0; } 30%, 45% { opacity: 1; } 50%, 100% { opacity: 0; } }
+@keyframes cap-3 { 0%, 50% { opacity: 0; } 55%, 70% { opacity: 1; } 75%, 100% { opacity: 0; } }
+@keyframes cap-4 { 0%, 75% { opacity: 0; } 80%, 100% { opacity: 1; } }
+
+@media (max-width: 48rem) {
+  .casts__head { grid-template-columns: minmax(0, 1fr); row-gap: var(--space-md); }
+  .casts__intro { font-size: 1rem; line-height: 1.5; }
+}
+@media (max-width: 30rem) { .casts__bench { grid-template-columns: minmax(0, 1fr); } }
+
+/* test page only: room to scroll in and out */
+.runway { display: grid; place-items: center; min-height: 60svh; }
