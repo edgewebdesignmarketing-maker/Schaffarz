@@ -33,6 +33,6 @@ def extend(name, left, right, top, y0=0, y1=CUT, x0=0, x1=864, q=90):
     im.save(f"photos/{name}.webp", quality=q, method=6); print(name, im.size)
 
 extend("hero-a", 1010, 226, 90)
-extend("hero-a-phone", 0, 0, 1010, y1=790)
+extend("hero-a-phone", 110, 110, 1500, y1=790)
 extend("hero-b", 640, 660, 90)
 extend("hero-c", 520, 180, 0, 262, 722)

@@ -39,6 +39,7 @@
 /* A: the wide portrait */
 .a .body { flex: 1; display: grid; align-content: center; gap: var(--space-xl); width: 100%; padding-block: var(--space-xl) var(--space-4xl); }
 .a .shot img { object-position: 60% 100%; }
+.a .lede { max-width: 44ch; }
 
 /* B: she stands between the two halves of the line */
 .b .body { flex: 1; display: grid; align-content: center; gap: var(--space-xl); padding-block: var(--space-xl) var(--space-3xl); }
@@ -84,6 +85,7 @@
   .hero .actions .btn { flex: 1 1 auto; padding-inline: var(--space-md); }
   .a .body { align-content: start; gap: var(--space-md); padding-block: var(--space-md) 0; }
   .a .shot img { object-position: 50% 100%; }
+  .a .lede { max-width: 52ch; font-size: 1rem; line-height: 1.45; }
   .b .shot { margin-top: calc(-1 * var(--space-3xl)); }
   .c .under { max-width: none; }
   .c .body { display: contents; }
