@@ -1,0 +1,25 @@
+@font-face { font-family: "Lora"; src: url("../fonts/lora-latin.woff2") format("woff2"); font-weight: 400 700; font-display: swap; }
+@font-face { font-family: "DM Sans"; src: url("../fonts/dm-sans-latin.woff2") format("woff2"); font-weight: 100 1000; font-display: swap; }
+:root {
+  /* client palette, final. The -deep and -light accents are tints of #2A7B76 for contrast */
+  --color-paper: #FAF9F6; --color-paper-2: #F0EDE6; --color-paper-3: #E6E1D7;
+  --color-ink: #1E293B; --color-ink-2: #3D485A; --color-muted: #596375;
+  --color-rule: #D5D0C5;
+  --color-accent: #2A7B76; --color-accent-deep: #236863; --color-accent-press: #1C5551; --color-accent-light: #7FB8B4;
+  --color-accent-ink: #FAF9F6; --color-focus: #1C5551; --color-error: #9A2F2A;
+  --font-display: "Lora", ui-serif, Georgia, serif; --font-body: "DM Sans", ui-sans-serif, system-ui, sans-serif;
+
+  --space-2xs: 4px; --space-xs: 8px; --space-md: 16px; --space-lg: 24px; --space-xl: 32px; --space-2xl: 48px; --space-3xl: 64px; --space-4xl: 96px; --space-5xl: 128px;
+  --text-sm: 0.9375rem; --text-md: 1.0625rem; --text-lead: clamp(1.125rem, 0.5vw + 0.9rem, 1.3125rem);
+  --text-display: clamp(2.5rem, 5.5vw, 5rem); --text-section: clamp(1.875rem, 3.5vw, 3.25rem);
+  --tracking-display: -0.02em;
+
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --dur-press: 150ms; --dur-answer: 180ms; --dur-photo: 250ms; --dur-text: 420ms; --dur-settle: 900ms;
+
+  --container: 1280px; --gutter: 24px; --gap-columns: 32px; --section-gap: 128px;
+  --radius-control: 6px; --radius-photo: 4px;
+  --z-base: 1; --z-raised: 10; --z-sticky: 200; --z-sticky-nav: 300; --z-toast: 500;
+}
+@media (max-width: 60rem) { :root { --section-gap: 96px; } }
+@media (max-width: 40rem) { :root { --gutter: 16px; --section-gap: 64px; --gap-columns: 16px; } }

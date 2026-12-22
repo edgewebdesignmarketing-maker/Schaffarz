@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="de-AT">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Drei Heroes: Dr. Hantschk-Schaffarz</title>
+<meta name="description" content="Testseite mit drei Entwürfen für den ersten Bildschirm.">
+<link rel="stylesheet" href="../css/heroes.css">
+<script>
+  const pick = new URLSearchParams(location.search).get('hero') || 'a';
+  document.documentElement.dataset.hero = pick;
+  addEventListener('DOMContentLoaded', () => {
+    document.querySelectorAll('.hero').forEach((h) => { if (h.id !== pick) h.remove(); });
+    document.querySelector(`.pick a[href="?hero=${pick}"]`)?.setAttribute('aria-current', 'page');
+  });
+</script>
+</head>
+<body id="top">
+<main>
+<section class="hero a" id="a"><figure class="shot"><picture><source media="(max-width: 48rem)" srcset="../photos/hero-a-phone.webp" width="864" height="1800"><img src="../photos/hero-a.webp" width="2100" height="902" alt="Lachende Frau mit hellen Zähnen, eine Hand vor dem Gesicht" fetchpriority="high"></picture></figure><header class="head"><div class="container">
+      <a class="mark" href="#top">Dr. Hantschk-Schaffarz</a>
+      <nav aria-label="Hauptmenü"><a class="link" href="#leistungen">Leistungen</a><a class="link" href="#fragen">Fragen</a><a class="link" href="#kontakt">Kontakt</a></nav>
+      <a class="link tel" href="tel:+4317987337">01 798 73 37</a>
+      <a class="btn btn--quiet" href="#kontakt">Termin anfragen</a>
+    </div></header><div class="body container"><h1><span>Perfekte Zähne</span><span>bei Dr. Hantschk-<br class="split">Schaffarz</span></h1><p class="lede">Ihre Zahnärztin am Rennweg 22, im dritten Bezirk.</p><div class="actions"><a class="btn" href="#kontakt">Termin anfragen</a><a class="btn btn--quiet tel" href="tel:+4317987337">01 798 73 37</a></div></div></section>
+<section class="hero b" id="b"><header class="head"><div class="container">
+      <a class="mark" href="#top">Dr. Hantschk-Schaffarz</a>
+      <nav aria-label="Hauptmenü"><a class="link" href="#leistungen">Leistungen</a><a class="link" href="#fragen">Fragen</a><a class="link" href="#kontakt">Kontakt</a></nav>
+      <a class="link tel" href="tel:+4317987337">01 798 73 37</a>
+      <a class="btn btn--quiet" href="#kontakt">Termin anfragen</a>
+    </div></header><figure class="shot"><picture><img src="../photos/hero-b.webp" width="2164" height="902" alt="Lachende Frau mit hellen Zähnen, eine Hand vor dem Gesicht" fetchpriority="high"></picture></figure><div class="body container"><h1><span>Perfekte <br class="wide">Zähne</span> <span>bei Dr. <br class="wide">Hantschk-<wbr>Schaffarz</span></h1><div class="under"><p class="lede">Ihre Zahnärztin am Rennweg 22, im dritten Bezirk.</p><div class="actions"><a class="btn" href="#kontakt">Termin anfragen</a><a class="btn btn--quiet tel" href="tel:+4317987337">01 798 73 37</a></div></div></div></section>
+<section class="hero c" id="c"><header class="head"><div class="container">
+      <a class="mark" href="#top">Dr. Hantschk-Schaffarz</a>
+      <nav aria-label="Hauptmenü"><a class="link" href="#leistungen">Leistungen</a><a class="link" href="#fragen">Fragen</a><a class="link" href="#kontakt">Kontakt</a></nav>
+      <a class="link tel" href="tel:+4317987337">01 798 73 37</a>
+      <a class="btn btn--quiet" href="#kontakt">Termin anfragen</a>
+    </div></header><figure class="shot"><picture><img src="../photos/hero-c.webp" width="1564" height="460" alt="Lachende Frau mit hellen Zähnen, eine Hand vor dem Gesicht" fetchpriority="high"></picture></figure><div class="body container"><h1><span>Perfekte Zähne</span><span>bei Dr. Hantschk-Schaffarz</span></h1><div class="under"><p class="lede">Ihre Zahnärztin am Rennweg 22, im dritten Bezirk.</p><div class="actions"><a class="btn" href="#kontakt">Termin anfragen</a><a class="btn btn--quiet tel" href="tel:+4317987337">01 798 73 37</a></div></div></div></section>
+</main>
+<nav class="pick" aria-label="Entwürfe"><a class="link" href="?hero=a">Entwurf A</a><a class="link" href="?hero=b">Entwurf B</a><a class="link" href="?hero=c">Entwurf C</a></nav>
+</body>
+</html>
